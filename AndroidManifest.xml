@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    AndroidManifest.xml
+    ===================
+    Este archivo es el "pasaporte" de la aplicación. Le dice al sistema Android qué contiene la app:
+        - Nombre del paquete (identificador único)
+        - Qué Activities existen y cuál es la principal
+        - Permisos que necesita la app (en este caso, ninguno especial)
+
+    IMPORTANTE: Toda Activity que crees en el proyecto DEBE estar declarada aquí, o Android no la podrá abrir.
+-->
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:label="Calculadora IMC"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppIMC">
+
+        <!--
+            MainActivity: es la pantalla de inicio de la app.
+            - android:exported="true" es obligatorio en Android 12+ para la Activity que tiene el LAUNCHER intent-filter.
+            - El intent-filter con MAIN y LAUNCHER le indica a Android que esta es la pantalla que se abre al tocar el ícono de la app.
+        -->
+        <activity
+            android:name="com.erikaoropeza.appimc.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            ResultadoActivity: segunda pantalla.
+            - android:exported="false" porque solo la abre nuestra propia app (no necesita ser accesible desde otras aplicaciones).
+            - No necesita intent-filter porque se abre con un Intent explícito desde MainActivity.
+        -->
+        <activity
+            android:name="com.erikaoropeza.appimc.ResultadoActivity"
+            android:exported="false" />
+
+    </application>
+
+</manifest>
